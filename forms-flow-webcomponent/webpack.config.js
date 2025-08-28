@@ -1,9 +1,9 @@
 
 
 const path = require('path');
-const UglifyJsPlugin = require('uglifyjs-webpack-plugin');
+const TerserPlugin = require('terser-webpack-plugin');
 const glob = require('glob');
-const CompressionPlugin = require("compression-webpack-plugin");
+
 
 module.exports = {
   mode: 'production',
@@ -21,5 +21,8 @@ module.exports = {
       },
     ],
   },
-  plugins: [new UglifyJsPlugin()],
+  optimization: {
+    minimize: true,
+    minimizer: [new TerserPlugin()],
+  },
 }
